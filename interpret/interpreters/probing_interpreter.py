@@ -296,11 +296,12 @@ class LengthwiseProbeInterpreter(ProbeInterpreter):
             
             # Store results
             for probe_type in not_computed:
-                probe_results[probe_type][length] = layerwise_type_scores[probe_type]
+                # Store an array, as the cached branch above does via np.load
+                probe_results[probe_type][length] = np.array(layerwise_type_scores[probe_type])
 
                 np.save(
                     f"probe_results/{checkpoint_name}/{length}_{probe_type}.npy", 
-                    np.array(layerwise_type_scores[probe_type])
+                    probe_results[probe_type][length]
                 )
         
         print(f"Saved lengthwise probe results to probe_results/{checkpoint_name}/{length}_state.npy and probe_results/{checkpoint_name}/{length}_parity.npy")
