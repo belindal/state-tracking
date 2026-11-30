@@ -18,17 +18,17 @@ pip install -r requirements.txt
 To generate S3 and S5 data, use
 ```bash
 python permutation_task.py \
---num_items [3|5] \
---data_dir <data_dir> \
---num_stories <num_stories_to_generate> \
---train_ratio <percent_stories_for_train> \
---story_length <length_of_stories>
+--num-items [3|5] \
+--data-dir <data_dir> \
+--num-stories <num_stories_to_generate> \
+--train-ratio <percent_stories_for_train> \
+--story-length <length_of_stories>
 ```
-- `--num_items`: Number of items in the permutation task (3 for S3, 5 for S5)
-- `--data_dir`: Directory to save the generated data
-- `--num_stories`: Number of stories to generate
-- `--train_ratio`: Fraction of stories to use for training (0-1)
-- `--story_length`: Length of each story in tokens
+- `--num-items`: Number of items in the permutation task (3 for S3, 5 for S5)
+- `--data-dir`: Directory to save the generated data
+- `--num-stories`: Number of stories to generate
+- `--train-ratio`: Fraction of stories to use for training (0-1)
+- `--story-length`: Length of each story in tokens
 
 ## Train
 To train a model on the permutation task, use the training script:
