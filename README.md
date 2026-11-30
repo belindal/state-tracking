@@ -33,13 +33,13 @@ python permutation_task.py \
 ## Train
 To train a model on the permutation task, use the training script:
 ```bash
-bash bash_scripts/train.sh <model_name> <num_items> <data_dir> <output_dir> [options]
+bash bash_scripts/train.sh <model_name> <num_items> <data_dir>/train <output_dir> [options]
 ```
 
 Required arguments:
 - `<model_name>`: Model architecture to use (e.g., gpt2, EleutherAI/pythia-70M)
 - `<num_items>`: Number of items in the permutation task (3 or 5)
-- `<data_dir>`: Directory containing training data
+- `<data_dir>/train`: Directory containing training data (the `train` folder that `permutation_task.py` writes under `--data-dir`)
 - `<output_dir>`: Directory to save model checkpoints
 
 Optional arguments:
@@ -61,14 +61,14 @@ This script will save model checkpoints to `<output_dir>/checkpoint-<num_steps>/
 ## Test
 To generate plots of generalization accuracy across sequence lengths (section 4.4), run:
 ```bash
-bash bash_scripts/eval.sh <checkpoint_dir> <num_items> <data_dir>
+bash bash_scripts/eval.sh <checkpoint_dir> <num_items> <data_dir>/test
 ```
 
 You can also run the evaluation with additional options:
 ```bash
 python eval.py \
   --checkpoint_dir <checkpoint_dir> \
-  --data_dir <data_dir> \
+  --data_dir <data_dir>/test \
   --num_items <num_items> \
   --max_len <max_len> \
   --num_stories <num_stories> \
@@ -77,7 +77,7 @@ python eval.py \
 
 Arguments:
 - `--checkpoint_dir`: Directory containing model checkpoint
-- `--data_dir`: Directory containing test data
+- `--data_dir`: Directory containing test data (the `test` folder that `permutation_task.py` writes)
 - `--num_items`: Number of items in the permutation task (3 or 5)
 - `--max_len`: Maximum sequence length to evaluate (default: 200)
 - `--num_stories`: Number of stories to evaluate (default: 10000)
